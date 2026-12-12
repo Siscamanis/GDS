@@ -20,21 +20,29 @@
     style.id = STYLE_ID;
 
     style.textContent = `
-      @media (max-width:768px) {
+      #${BTN_ID} {
+        display:none!important;
+      }
+
+      @media screen and (max-width:768px) {
         #${BTN_ID} {
           position:fixed!important;
-          right:${RIGHT}px!important;
-          bottom:${BOTTOM}px!important;
           width:${SIZE}px!important;
           height:${SIZE}px!important;
+          right:${RIGHT}px!important;
+          bottom:${BOTTOM}px!important;
           border-radius:50%!important;
+          overflow:visible!important;
+          background:radial-gradient(circle at 30% 25%,
+            #fff5c2 0%,#b88a24 22%,#123c24 65%,#06140a 100%)!important;
+          border:none!important;
+          outline:none!important;
+          box-sizing:border-box!important;
+          z-index:999998!important;
+          cursor:pointer!important;
           display:flex!important;
           align-items:center!important;
           justify-content:center!important;
-          box-sizing:border-box!important;
-          background:radial-gradient(circle at 30% 25%,
-            #fff5c2 0%,#b88a24 22%,#123c24 65%,#06140a 100%)!important;
-          z-index:999998!important;
           text-decoration:none!important;
           box-shadow:0 0 9px rgba(255,210,80,.45),
                      0 0 17px rgba(0,255,153,.25),
@@ -58,6 +66,7 @@
           -webkit-mask-composite:xor;
           mask-composite:exclude;
           pointer-events:none;
+          z-index:2;
         }
 
         #${BTN_ID}:after {
@@ -76,7 +85,7 @@
           height:76%!important;
           object-fit:contain!important;
           position:relative!important;
-          z-index:2!important;
+          z-index:3!important;
           pointer-events:none!important;
           filter:drop-shadow(0 0 4px rgba(255,255,255,.7));
         }
