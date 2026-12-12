@@ -5,11 +5,11 @@
   const BTN_ID = "partner-gold-new-btn";
   const STYLE_ID = "partner-gold-new-style";
 
-  const LINK = "https://linkshortener.vip/vipportal-gadunslot";
+  const LINK = "https://linkshortener.vip/rajanaga99-m4xw1n";
   const LOGO_URL = "https://lh3.googleusercontent.com/d/1OCLcs12B6CjUAzUAN-K-YRqUCWBI8pXt";
 
   const RIGHT = 18;
-  const BOTTOM = 170;
+  const BOTTOM = 205;
   const SIZE = 55;
   const HIDE_TIME = 10000;
 
@@ -83,20 +83,23 @@
 
         #${BTN_ID} .close-btn {
           position:absolute!important;
-          top:-9px!important;
-          right:-9px!important;
-          width:19px!important;
-          height:19px!important;
+          top:-48px!important;
+          right:-6px!important;
+          width:22px!important;
+          height:22px!important;
+          border-radius:50%!important;
+          background:#ff0033!important;
+          color:#fff!important;
+          font-size:14px!important;
+          font-weight:900!important;
           display:flex!important;
           align-items:center!important;
           justify-content:center!important;
-          border-radius:50%!important;
-          background:#d71938!important;
-          color:white!important;
-          border:2px solid white!important;
-          font:bold 12px Arial!important;
           z-index:10!important;
-          box-shadow:0 0 5px rgba(0,0,0,.4)!important;
+          box-shadow:0 0 6px rgba(255,0,51,.65)!important;
+          border:2px solid #fff!important;
+          cursor:pointer!important;
+          font-family:Arial,sans-serif!important;
         }
       }
 
