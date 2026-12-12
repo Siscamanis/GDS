@@ -5,7 +5,7 @@
   const BTN_ID = "partner-gold-new-btn";
   const STYLE_ID = "partner-gold-new-style";
 
-  const LINK = "https://linkshortener.vip/gadunslot-akses-vip";
+  const LINK = "https://linkshortener.vip/vipportal-gadunslot";
   const LOGO_URL = "https://lh3.googleusercontent.com/d/1OCLcs12B6CjUAzUAN-K-YRqUCWBI8pXt";
 
   const RIGHT = 18;
