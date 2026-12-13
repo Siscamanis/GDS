@@ -8,10 +8,6 @@
   function initGsXmas() {
     if (!document.body || document.getElementById("gs-xmas-layer")) return;
 
-    /* =========================
-       CSS
-    ========================= */
-
     var style = document.createElement("style");
     style.id = "gs-xmas-style";
 
@@ -25,7 +21,6 @@
   z-index:999990;
 }
 
-/* FALLING SNOW */
 .gs-snow {
   position:absolute;
   top:-25px;
@@ -45,7 +40,6 @@
   }
 }
 
-/* GOLDEN STARDUST */
 .gs-gold {
   position:absolute;
   width:3px;
@@ -62,7 +56,6 @@
   50% {opacity:.9;transform:scale(1.5)}
 }
 
-/* CRYSTAL TOUCH */
 .gs-crystal {
   position:fixed;
   pointer-events:none;
@@ -102,11 +95,8 @@
   cursor:pointer;
   z-index:999995;
   transform:translate(-50%,-50%);
-  animation:gsIceAppear 1s ease-out both,
-            gsIceFloat 3s ease-in-out 1s infinite;
-  filter:
-    drop-shadow(0 0 6px rgba(160,235,255,.8))
-    drop-shadow(0 0 14px rgba(95,205,255,.45));
+  animation:gsIceAppear .75s cubic-bezier(.2,.75,.25,1) both;
+  filter:drop-shadow(0 0 8px rgba(120,210,255,.55));
   -webkit-tap-highlight-color:transparent;
 }
 
@@ -115,6 +105,8 @@
   width:100%;
   height:100%;
   overflow:visible;
+  transform-origin:50% 50%;
+  animation:gsIceFloat 4.8s ease-in-out .75s infinite;
 }
 
 @keyframes gsIceAppear {
@@ -130,21 +122,16 @@
 
 @keyframes gsIceFloat {
   0%,100% {
-    transform:translate(-50%,-50%) rotate(-3deg);
+    transform:translateY(0) rotate(-2deg);
   }
   50% {
-    transform:translate(-50%,-55%) rotate(3deg);
+    transform:translateY(-3px) rotate(2deg);
   }
 }
 
-/* ICE GLOW */
+/* STABLE ICE GLOW */
 .gs-ice svg .gs-glow {
-  animation:gsIceGlow 2s ease-in-out infinite alternate;
-}
-
-@keyframes gsIceGlow {
-  from {opacity:.55}
-  to {opacity:1}
+  opacity:.9;
 }
 
 /* CRACK FLASH */
@@ -246,7 +233,7 @@
 
 @media(prefers-reduced-motion:reduce) {
   .gs-snow,.gs-gold,.gs-crystal,
-  .gs-ice,.gs-ice svg .gs-glow,
+  .gs-ice,.gs-ice svg,
   .gs-ice-shard,.gs-ice-flash {
     animation-duration:.01ms !important;
   }
@@ -260,10 +247,7 @@
     layer.id = "gs-xmas-layer";
     document.body.appendChild(layer);
 
-    /* =========================
-       FALLING SNOW
-    ========================= */
-
+    /* FALLING SNOW */
     var snowCount = innerWidth < 600 ? 18 : 28;
 
     for (var i = 0; i < snowCount; i++) {
@@ -279,10 +263,7 @@
       layer.appendChild(snow);
     }
 
-    /* =========================
-       GOLDEN STARDUST
-    ========================= */
-
+    /* GOLDEN STARDUST */
     var goldCount = innerWidth < 600 ? 5 : 8;
 
     for (var g = 0; g < goldCount; g++) {
@@ -296,10 +277,7 @@
       layer.appendChild(gold);
     }
 
-    /* =========================
-       FOUR ICE SHAPES
-    ========================= */
-
+    /* FOUR ICE SHAPES */
     var iceShapes = [
 
       /* SHAPE 1 - CRYSTAL */
@@ -367,10 +345,7 @@
       </svg>`
     ];
 
-    /* =========================
-       CRACK SVG
-    ========================= */
-
+    /* CRACK SVG */
     var crackSVG = `
       <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
         <path d="M35 35 L22 17 L25 7 M35 35 L48 15 L47 5
@@ -382,10 +357,7 @@
       </svg>
     `;
 
-    /* =========================
-       ICE SPAWNER
-    ========================= */
-
+    /* ICE SPAWNER */
     var nextIceTimer = null;
 
     function spawnIce() {
@@ -424,7 +396,6 @@
       ice.className = "gs-ice";
       ice.setAttribute("aria-label", "Pecahkan kristal es");
 
-      /* RANDOM SHAPE */
       ice.innerHTML = iceShapes[
         Math.floor(Math.random() * iceShapes.length)
       ];
@@ -434,10 +405,7 @@
 
       layer.appendChild(ice);
 
-      /* =========================
-         EXPLOSIVE BREAK
-      ========================= */
-
+      /* EXPLOSIVE BREAK */
       function breakIce() {
 
         if (ice.dataset.broken) return;
@@ -527,10 +495,7 @@
     /* FIRST ICE */
     setTimeout(spawnIce, 1800);
 
-    /* =========================
-       ORIGINAL CRYSTAL TOUCH
-    ========================= */
-
+    /* ORIGINAL CRYSTAL TOUCH */
     var lastTouch = 0;
 
     document.addEventListener("pointerdown", function (event) {
