@@ -33,16 +33,28 @@
         100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(90deg); }
       }
       #xmas-music-btn {
-        position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px;
-        border-radius: 50%; background: rgba(15, 23, 42, 0.85);
-        border: 1.5px solid #ffd700; color: #ffd700; font-size: 18px;
-        display: flex; align-items: center; justify-content: center;
-        cursor: pointer; z-index: 99999; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        position: fixed;
+        top: 75px;
+        right: 16px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1.5px solid #ffd700;
+        color: #ffd700;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 99999;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         user-select: none;
       }
     `;
     document.head.appendChild(style);
 
+    // 1. SALJU KRISTAL
     const snowContainer = document.createElement("div");
     snowContainer.id = "snow-container";
     document.body.appendChild(snowContainer);
@@ -61,6 +73,7 @@
       snowContainer.appendChild(flake);
     }
 
+    // 2. PERCIKAN KLIK
     const sparkIcons = ["✨", "✦", "❄", "★"];
     const sparkColors = ["#ffd700", "#ffffff", "#ff6b6b", "#4dd0e1"];
     document.addEventListener("pointerdown", function (e) {
@@ -81,6 +94,7 @@
       }
     });
 
+    // 3. KEMBANG API HALUS
     const canvas = document.createElement("canvas");
     canvas.id = "fireworks-canvas";
     document.body.appendChild(canvas);
@@ -118,46 +132,74 @@
     animateFireworks();
     setInterval(createFirework, isMobile ? 4500 : 3000);
 
+    // 4. KOTAK MUSIK NATAL LEMBUT (WE WISH YOU A MERRY CHRISTMAS)
     const musicBtn = document.createElement("div");
     musicBtn.id = "xmas-music-btn";
     musicBtn.innerText = "🔇";
     document.body.appendChild(musicBtn);
 
     let audioCtx = null, isPlaying = false, noteIndex = 0, melodyTimer = null;
+
     const melody = [
-      [659.25, 250], [659.25, 250], [659.25, 500],
-      [659.25, 250], [659.25, 250], [659.25, 500],
-      [659.25, 250], [783.99, 250], [523.25, 350], [587.33, 150], [659.25, 800],
-      [698.46, 250], [698.46, 250], [698.46, 350], [698.46, 150],
-      [698.46, 250], [659.25, 250], [659.25, 250], [659.25, 125], [659.25, 125],
-      [659.25, 250], [587.33, 250], [587.33, 250], [659.25, 250], [587.33, 500], [783.99, 500]
+      [523.25, 380], [698.46, 380], [698.46, 190], [783.99, 190], [698.46, 190], [659.25, 190],
+      [587.33, 380], [587.33, 380], [587.33, 380], [783.99, 380], [783.99, 190], [880.00, 190],
+      [783.99, 190], [698.46, 190], [659.25, 380], [523.25, 380], [523.25, 380], [880.00, 380],
+      [880.00, 190], [932.33, 190], [880.00, 190], [783.99, 190], [698.46, 380], [587.33, 380],
+      [523.25, 190], [523.25, 190], [587.33, 380], [783.99, 380], [659.25, 380], [698.46, 950]
     ];
 
-    function playBellNote(freq, duration) {
+    function playSoftMusicBoxNote(freq) {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration / 1000);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + duration / 1000);
+
+      const now = audioCtx.currentTime;
+      const ringDuration = 1.6;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = "sine";
+      osc2.type = "sine";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.setValueAtTime(0.15, now);
+      osc2.connect(harmGain);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.07, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + ringDuration);
+
+      osc1.connect(gain);
+      harmGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + ringDuration);
+      osc2.stop(now + ringDuration);
     }
 
     function playNextNote() {
       if (!isPlaying) return;
-      const [freq, dur] = melody[noteIndex];
-      playBellNote(freq, dur);
+      const [freq, stepDelay] = melody[noteIndex];
+      playSoftMusicBoxNote(freq);
       noteIndex = (noteIndex + 1) % melody.length;
-      melodyTimer = setTimeout(playNextNote, dur + 40);
+      melodyTimer = setTimeout(playNextNote, stepDelay);
     }
 
     function toggleMusic(forcePlay) {
       if (forcePlay === true && isPlaying) return;
       isPlaying = forcePlay !== undefined ? forcePlay : !isPlaying;
-      if (isPlaying) { musicBtn.innerText = "🎵"; playNextNote(); }
-      else { musicBtn.innerText = "🔇"; clearTimeout(melodyTimer); }
+      if (isPlaying) {
+        musicBtn.innerText = "🎵";
+        playNextNote();
+      } else {
+        musicBtn.innerText = "🔇";
+        clearTimeout(melodyTimer);
+      }
     }
 
     musicBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleMusic(); });
