@@ -55,7 +55,6 @@
     `;
     document.head.appendChild(style);
 
-    // 1. SALJU KRISTAL
     const snowContainer = document.createElement("div");
     snowContainer.id = "snow-container";
     document.body.appendChild(snowContainer);
@@ -74,7 +73,6 @@
       snowContainer.appendChild(flake);
     }
 
-    // 2. PERCIKAN KLIK
     const sparkIcons = ["✨", "✦", "❄", "★"];
     const sparkColors = ["#ffd700", "#ffffff", "#ff6b6b", "#4dd0e1"];
     document.addEventListener("pointerdown", function (e) {
@@ -95,7 +93,6 @@
       }
     });
 
-    // 3. KEMBANG API HALUS
     const canvas = document.createElement("canvas");
     canvas.id = "fireworks-canvas";
     document.body.appendChild(canvas);
@@ -133,7 +130,6 @@
     animateFireworks();
     setInterval(createFirework, isMobile ? 4500 : 3000);
 
-    // 4. MEDLEY KOTAK MUSIK NATAL POPULER (TEMPO SEIMBANG)
     const musicBtn = document.createElement("div");
     musicBtn.id = "xmas-music-btn";
     musicBtn.innerText = "🔇";
@@ -142,14 +138,11 @@
     let audioCtx = null, isPlaying = false, noteIndex = 0, melodyTimer = null;
 
     const melody = [
-      // --- LAGU 1: WE WISH YOU A MERRY CHRISTMAS ---
       [523.25, 360], [698.46, 360], [698.46, 180], [783.99, 180], [698.46, 180], [659.25, 180],
       [587.33, 360], [587.33, 360], [587.33, 360], [783.99, 360], [783.99, 180], [880.00, 180],
       [783.99, 180], [698.46, 180], [659.25, 360], [523.25, 360], [523.25, 360], [880.00, 360],
       [880.00, 180], [932.33, 180], [880.00, 180], [783.99, 180], [698.46, 360], [587.33, 360],
       [523.25, 180], [523.25, 180], [587.33, 360], [783.99, 360], [659.25, 360], [698.46, 950],
-
-      // --- LAGU 2: FELIZ NAVIDAD ---
       [523.25, 220], [698.46, 220], [659.25, 220], [587.33, 220], [523.25, 800],
       [523.25, 220], [587.33, 220], [659.25, 220], [587.33, 220], [523.25, 800],
       [587.33, 220], [698.46, 220], [659.25, 220], [587.33, 220], [523.25, 340],
@@ -158,16 +151,12 @@
       [783.99, 200], [783.99, 200], [783.99, 200], [783.99, 200], [698.46, 200], [659.25, 200], [698.46, 200], [783.99, 620],
       [698.46, 200], [698.46, 200], [698.46, 200], [698.46, 200], [659.25, 200], [587.33, 200], [659.25, 200], [698.46, 520],
       [523.25, 200], [587.33, 200], [659.25, 200], [698.46, 200], [659.25, 200], [587.33, 200], [523.25, 950],
-
-      // --- LAGU 3: JINGLE BELLS ---
       [659.25, 230], [659.25, 230], [659.25, 460],
       [659.25, 230], [659.25, 230], [659.25, 460],
       [659.25, 230], [783.99, 230], [523.25, 340], [587.33, 140], [659.25, 800],
       [698.46, 230], [698.46, 230], [698.46, 340], [698.46, 140],
       [698.46, 230], [659.25, 230], [659.25, 230], [659.25, 130], [659.25, 130],
       [783.99, 230], [783.99, 230], [698.46, 230], [587.33, 230], [523.25, 950],
-
-      // --- LAGU 4: SILENT NIGHT (TEMPO LEBIH CEPAT & RINGAN) ---
       [587.33, 380], [659.25, 160], [587.33, 280], [493.88, 680],
       [587.33, 380], [659.25, 160], [587.33, 280], [493.88, 680],
       [880.00, 480], [880.00, 240], [739.99, 680],
@@ -230,3 +219,20 @@
       }
     }
 
+    musicBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleMusic();
+    });
+
+    function autoStartOnFirstTouch() {
+      toggleMusic(true);
+      document.removeEventListener("pointerdown", autoStartOnFirstTouch);
+    }
+    document.addEventListener("pointerdown", autoStartOnFirstTouch);
+  }
+
+  if (document.readyState === "loading") {document.addEventListener("DOMContentLoaded", initFestiveEffects);
+} else {
+initFestiveEffects();
+}
+})();
