@@ -21,41 +21,30 @@
   z-index:999990;
 }
 
+/* FALLING SNOW */
 .gs-snow {
   position:absolute;
   top:-25px;
   color:white;
-  text-shadow:0 0 7px #dffaff;
+  text-shadow:0 0 4px rgba(223,250,255,.65);
   animation:gsSnow linear infinite;
   pointer-events:none;
 }
 
 @keyframes gsSnow {
-  0% {transform:translateY(-5vh);opacity:0}
+  0% {
+    transform:translateY(-5vh);
+    opacity:0;
+  }
   10% {opacity:.8}
   90% {opacity:.7}
   100% {
-    transform:translate(35px,110vh) rotate(300deg);
+    transform:translate(18px,110vh) rotate(220deg);
     opacity:0;
   }
 }
 
-.gs-gold {
-  position:absolute;
-  width:3px;
-  height:3px;
-  border-radius:50%;
-  background:#f5d779;
-  box-shadow:0 0 5px #d4af37,0 0 10px #f5e29e;
-  animation:gsGold 3s ease-in-out infinite;
-  pointer-events:none;
-}
-
-@keyframes gsGold {
-  0%,100% {opacity:.1;transform:scale(.5)}
-  50% {opacity:.9;transform:scale(1.5)}
-}
-
+/* CRYSTAL TOUCH */
 .gs-crystal {
   position:fixed;
   pointer-events:none;
@@ -96,7 +85,7 @@
   z-index:999995;
   transform:translate(-50%,-50%);
   animation:gsIceAppear .75s cubic-bezier(.2,.75,.25,1) both;
-  filter:drop-shadow(0 0 8px rgba(120,210,255,.55));
+  filter:drop-shadow(0 0 6px rgba(120,210,255,.5));
   -webkit-tap-highlight-color:transparent;
 }
 
@@ -129,7 +118,7 @@
   }
 }
 
-/* STABLE ICE GLOW */
+/* ICE GLOW */
 .gs-ice svg .gs-glow {
   opacity:.9;
 }
@@ -181,9 +170,7 @@
     63% 100%,
     0 43%
   );
-  border:1px solid rgba(255,255,255,.8);
-  filter:drop-shadow(0 0 5px #9beaff);
-  animation:gsShard .85s cubic-bezier(.15,.7,.3,1) forwards;
+  animation:gsShard .62s cubic-bezier(.2,.65,.35,1) forwards;
 }
 
 @keyframes gsShard {
@@ -218,9 +205,15 @@
 }
 
 @keyframes gsCrack {
-  from {opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  from {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.4);
+  }
   30% {opacity:1}
-  to {opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+  to {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(1.5);
+  }
 }
 
 /* MOBILE */
@@ -231,11 +224,16 @@
   }
 }
 
+/* REDUCED MOTION */
 @media(prefers-reduced-motion:reduce) {
-  .gs-snow,.gs-gold,.gs-crystal,
-  .gs-ice,.gs-ice svg,
-  .gs-ice-shard,.gs-ice-flash {
-    animation-duration:.01ms !important;
+  .gs-snow {
+    animation-duration:28s !important;
+  }
+  .gs-crystal,
+  .gs-ice-shard,
+  .gs-ice-flash,
+  .gs-ice-crack {
+    animation-duration:.45s !important;
   }
 }
 
@@ -247,8 +245,11 @@
     layer.id = "gs-xmas-layer";
     document.body.appendChild(layer);
 
-    /* FALLING SNOW */
-    var snowCount = innerWidth < 600 ? 18 : 28;
+    /* =========================
+       FALLING SNOW
+    ========================= */
+
+    var snowCount = innerWidth < 600 ? 12 : 18;
 
     for (var i = 0; i < snowCount; i++) {
       var snow = document.createElement("span");
@@ -257,27 +258,16 @@
       snow.textContent = ["❄","❅","❆"][i % 3];
       snow.style.left = Math.random() * 100 + "%";
       snow.style.fontSize = (9 + Math.random() * 10) + "px";
-      snow.style.animationDuration = (10 + Math.random() * 12) + "s";
+      snow.style.animationDuration = (14 + Math.random() * 12) + "s";
       snow.style.animationDelay = (-Math.random() * 20) + "s";
 
       layer.appendChild(snow);
     }
 
-    /* GOLDEN STARDUST */
-    var goldCount = innerWidth < 600 ? 5 : 8;
+    /* =========================
+       FOUR ICE SHAPES
+    ========================= */
 
-    for (var g = 0; g < goldCount; g++) {
-      var gold = document.createElement("span");
-
-      gold.className = "gs-gold";
-      gold.style.left = Math.random() * 100 + "%";
-      gold.style.top = Math.random() * 100 + "%";
-      gold.style.animationDelay = Math.random() * 4 + "s";
-
-      layer.appendChild(gold);
-    }
-
-    /* FOUR ICE SHAPES */
     var iceShapes = [
 
       /* SHAPE 1 - CRYSTAL */
@@ -345,7 +335,10 @@
       </svg>`
     ];
 
-    /* CRACK SVG */
+    /* =========================
+       CRACK SVG
+    ========================= */
+
     var crackSVG = `
       <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
         <path d="M35 35 L22 17 L25 7 M35 35 L48 15 L47 5
@@ -357,7 +350,10 @@
       </svg>
     `;
 
-    /* ICE SPAWNER */
+    /* =========================
+       ICE SPAWNER
+    ========================= */
+
     var nextIceTimer = null;
 
     function spawnIce() {
@@ -405,7 +401,6 @@
 
       layer.appendChild(ice);
 
-      /* EXPLOSIVE BREAK */
       function breakIce() {
 
         if (ice.dataset.broken) return;
@@ -430,23 +425,21 @@
 
         document.body.appendChild(flash);
 
-        /* REMOVE ORIGINAL ICE */
         ice.remove();
 
-        /* CREATE FLYING SHARDS */
-        var shardCount = mobile ? 12 : 18;
+        /* LIGHTER ICE SHARDS */
+        var shardCount = mobile ? 7 : 10;
 
         for (var s = 0; s < shardCount; s++) {
 
           var shard = document.createElement("span");
-
           shard.className = "gs-ice-shard";
 
           var angle = (Math.PI * 2 * s / shardCount)
                     + (Math.random() - .5) * .5;
 
-          var distance = (mobile ? 65 : 95)
-                       + Math.random() * (mobile ? 45 : 65);
+          var distance = (mobile ? 42 : 58)
+                       + Math.random() * (mobile ? 28 : 38);
 
           var dx = Math.cos(angle) * distance;
           var dy = Math.sin(angle) * distance;
@@ -455,7 +448,7 @@
           shard.style.setProperty("--sy0", y + "px");
           shard.style.setProperty("--dx", dx + "px");
           shard.style.setProperty("--dy", dy + "px");
-          shard.style.setProperty("--rot", (Math.random() * 650 - 325) + "deg");
+          shard.style.setProperty("--rot", (Math.random() * 420 - 210) + "deg");
           shard.style.setProperty("--sw", (5 + Math.random() * 9) + "px");
           shard.style.setProperty("--sh", (8 + Math.random() * 13) + "px");
 
@@ -465,16 +458,14 @@
 
           setTimeout(function (item) {
             item.remove();
-          }, 1050, shard);
+          }, 750, shard);
         }
 
-        /* CLEANUP */
         setTimeout(function () {
           crack.remove();
           flash.remove();
         }, 500);
 
-        /* NEXT ICE AFTER 5 SECONDS */
         clearTimeout(nextIceTimer);
 
         nextIceTimer = setTimeout(function () {
@@ -495,17 +486,26 @@
     /* FIRST ICE */
     setTimeout(spawnIce, 1800);
 
-    /* ORIGINAL CRYSTAL TOUCH */
+    /* =========================
+       CRYSTAL TOUCH - MOBILE
+    ========================= */
+
     var lastTouch = 0;
 
     document.addEventListener("pointerdown", function (event) {
 
-      if (event.pointerType === "touch") {
-        var now = Date.now();
+      if (event.pointerType !== "touch") return;
 
-        if (now - lastTouch < 120) return;
-        lastTouch = now;
-      }
+      if (
+        event.target &&
+        event.target.closest &&
+        event.target.closest(".gs-ice")
+      ) return;
+
+      var now = Date.now();
+
+      if (now - lastTouch < 180) return;
+      lastTouch = now;
 
       function createCrystal(symbol, size, angle, distance) {
 
@@ -536,12 +536,12 @@
 
       createCrystal("❄", 30, 0, 0);
 
-      for (var c = 0; c < 8; c++) {
+      for (var c = 0; c < 4; c++) {
         createCrystal(
           c % 2 ? "✧" : "❅",
           15,
-          Math.PI * 2 * c / 8,
-          30
+          Math.PI * 2 * c / 4,
+          22
         );
       }
 
@@ -549,7 +549,6 @@
 
   }
 
-  /* PAGE READY */
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initGsXmas, {
       once:true
